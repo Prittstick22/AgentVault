@@ -1,9 +1,8 @@
-## Summary
-
-## Testing
-
+## Summary and issue
+## Testing / limitations
 ## Checklist
-- [ ] Small scoped change
-- [ ] API changes coordinated
-- [ ] No credentials or private data
+- [ ] Scope and owner agreed
+- [ ] MVP gate satisfied if feature work
+- [ ] Contract changes announced on board
+- [ ] No secrets or private data
 - [ ] Tests run or limitations documented

@@ -1,2 +1,4 @@
-# Architecture
-React frontend, FastAPI backend and optional n8n service. Browser calls /api through the Vite proxy. Container-to-container requests use service names such as http://backend:8000. Keep credentials server-side. Confirm application architecture at kickoff.
+# Architecture (proposal)
+React/Vite -> FastAPI -> financial policy engine -> simulated execution/state store. AI agent proposes actions via API; independent policy engine validates against trusted records; UI reads state and audit history. Optional n8n and ElevenLabs use controlled API endpoints, never bypass gateway.
+Docker Compose: frontend 5173, backend 8000, optional n8n 5678. Browser uses /api via Vite proxy; service-to-service backend URL http://backend:8000. SQLite volume /storage. Secrets in local .env only. External content is untrusted, including invoice text and agent messages.
+MVP gate: integrated flow and tests pass on develop before optional integrations. See PROJECT.md, API.md, TEAM.md, PLAN.md.

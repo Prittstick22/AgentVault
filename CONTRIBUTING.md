@@ -1,2 +1,2 @@
 # Collaboration
-Branch from develop. Use feat/frontend, feat/backend, feat/finance or feat/integrations. Open small PRs into develop and merge frequently. Merge develop into main only after smoke tests. No force pushes. Coordinate schema, dependency and Compose changes. Use conventional commits. Never commit .env or generated files.
+Branch from develop. Use feat/frontend, feat/backend, feat/finance, feat/integrations. Small PRs into develop; merge tested develop into main. No force pushes. Coordinate API and dependency changes. Use conventional commits. Read AGENTS.md and post handovers on the live board. MVP-labelled issues must all close before feature work; see docs/PLAN.md. No .env or real financial data in Git. Feature freeze 14:00; submission mandatory by 15:00.
