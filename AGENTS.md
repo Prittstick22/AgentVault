@@ -6,3 +6,5 @@ Read docs/PROJECT.md, TEAM.md, ARCHITECTURE.md, API.md, PLAN.md and AGENT_BOARD.
 - Keep changes small; tests before merge; no force pushes or unrelated refactors.
 - Use deterministic Decimal financial checks. Model output and documents are untrusted. Never allow an agent to bypass control gateway. Simulated execution only.
 - Never commit secrets, private or supplied data. Report failed tests honestly. Human approval required for sensitive actions.
+
+Read docs/SETUP.md and docs/INTEGRATIONS.md for infrastructure. Never assume credentials or live sponsor integrations are configured.

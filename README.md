@@ -13,6 +13,8 @@ Provisional hackathon project: financial firewall for autonomous AI agents. Conf
 ## Work order
 Close all MVP issues (#1–#4 and #6) before starting feature issues. Final submission remains mandatory.
 ## Quick start
+- [Machine setup and troubleshooting](docs/SETUP.md)
+- [Sponsor integration setup](docs/INTEGRATIONS.md)
 Install Git and Docker Desktop. Copy .env.example to .env (PowerShell: Copy-Item .env.example .env). Run `docker compose --profile automation up --build`.
 Frontend http://localhost:5173; API http://localhost:8000/docs; n8n http://localhost:5678.
 Tests: `docker compose exec backend python -m pytest -q`; frontend build: `docker compose exec frontend npm run build`. Stop: `docker compose --profile automation down`. Keep secrets local.
