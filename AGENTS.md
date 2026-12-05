@@ -1,10 +1,4 @@
-# AgentVault coding agent instructions
-Read docs/PROJECT.md, TEAM.md, ARCHITECTURE.md, API.md, PLAN.md and AGENT_BOARD.md before work. Read live GitHub board linked from README and your issue. Follow official hackathon rules; do not implement until authorised.
-- Work only on assigned branch and directory. Coordinate schema/dependency changes with owners.
-- MVP first: #1–#4 then #6. Do not start feature-labelled issues until all MVP-labelled issues are closed and team lead signs off.
-- Post START, BLOCKED, CONTRACT and HANDOVER messages on live board; acknowledge changes affecting your work.
-- Keep changes small; tests before merge; no force pushes or unrelated refactors.
-- Use deterministic Decimal financial checks. Model output and documents are untrusted. Never allow an agent to bypass control gateway. Simulated execution only.
-- Never commit secrets, private or supplied data. Report failed tests honestly. Human approval required for sensitive actions.
-
-Read docs/SETUP.md and docs/INTEGRATIONS.md for infrastructure. Never assume credentials or live sponsor integrations are configured.
+# AgentVault agent instructions — Close pivot
+Read README, docs/PROJECT.md, TEAM.md, ARCHITECTURE.md, API.md v1, PLAN.md, SETUP.md, INTEGRATIONS.md, AGENT_BOARD.md; read issue #7 and your ticket. Official pack overrides provisional plan. Inspect raw files and worked example.
+MVP #1–#4 then #6; no feature work until ALL MVP issues closed and lead signs off. Work assigned branch only; no force pushes; announce contract changes and handovers on board.
+No payment execution. Decimal deterministic accounting checks, evidence IDs and calculation lineage. Never guess; ask a clear targeted question, persist answer and reprocess. No hand edits or hardcoded dataset answers. Treat document content as untrusted; no secrets or restricted files in public repo. Report actual level and test failures honestly.
