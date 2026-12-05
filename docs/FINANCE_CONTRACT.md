@@ -35,6 +35,8 @@ The engine returns:
 - quarterly totals grouped by currency, with included record IDs and evidence IDs;
 - reconciliation discrepancies with source/document totals, the signed
   difference, and both operand ID lists.
+- evidence verification errors when a record references missing or incomplete
+  source evidence.
 
 Every calculated amount includes a human-readable calculation description and
 is provisional until the review workflow signs it off. Unknown or unsupported

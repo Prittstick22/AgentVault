@@ -45,7 +45,7 @@ class NormalizedRecord:
     id: str
     record_date: date
     description: str
-    amount: Decimal
+    amount: str | Decimal
     currency: str
     evidence_ids: tuple[str, ...]
     reference: str | None = None
@@ -62,6 +62,25 @@ class MatchResult:
     candidate_ids: tuple[str, ...]
     status: str
     reason: str
+
+
+def verify_evidence(
+    records: Iterable[NormalizedRecord],
+    evidence: Iterable[Evidence],
+) -> tuple[str, ...]:
+    """Return deterministic verification errors for record evidence links."""
+
+    evidence_by_id = {item.id: item for item in evidence}
+    errors: list[str] = []
+    for record in records:
+        for evidence_id in record.evidence_ids:
+            item = evidence_by_id.get(evidence_id)
+            if item is None:
+                errors.append(f"record {record.id} references missing evidence {evidence_id}")
+                continue
+            if not item.source_file or not item.locator or not item.excerpt:
+                errors.append(f"evidence {evidence_id} is missing a source locator or excerpt")
+    return tuple(errors)
 
 
 def _match_key(record: NormalizedRecord) -> tuple[date, Decimal, str, str | None]:

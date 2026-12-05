@@ -4,11 +4,13 @@ from decimal import Decimal
 import pytest
 
 from app.finance.engine import (
+    Evidence,
     FinanceInputError,
     NormalizedRecord,
     quarterly_metrics,
     reconcile_records,
     reconciliation_discrepancies,
+    verify_evidence,
 )
 
 
@@ -68,3 +70,15 @@ def test_discrepancy_is_explicit_and_traceable():
 def test_float_amounts_are_rejected():
     with pytest.raises(FinanceInputError):
         record("bad", 10.0)
+
+
+def test_missing_or_incomplete_evidence_is_reported():
+    row = record("row")
+    assert verify_evidence([row], []) == ("record row references missing evidence e-row",)
+    evidence = Evidence("e-row", "", "row 1", "text")
+    assert verify_evidence([row], [evidence]) == ("evidence e-row is missing a source locator or excerpt",)
+
+
+def test_reversed_quarter_is_rejected():
+    with pytest.raises(FinanceInputError):
+        quarterly_metrics([record("row")], date(2026, 4, 1), date(2026, 1, 1))
