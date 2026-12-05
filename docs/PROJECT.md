@@ -1,12 +1,6 @@
-# AgentVault — project brief
-Provisional concept for ALFRD × Cognition, subject to official challenge reveal and starter-code permission. Build only during authorised hours.
-## Problem
-Autonomous financial agents may make incorrect or unauthorised financial actions. Independent controls are needed before execution.
-## Solution
-A simulated financial operations agent proposes a transaction; a separate deterministic control gateway allows, escalates or blocks it using trusted policy and supplier data. Record the decision and show it in a dashboard. No real funds or production access.
-## MVP
-One complete invoice-to-decision-to-simulated-execution flow; known supplier and limit checks; approve/escalate/block; audit trail; dashboard and tests. Demonstrate normal, suspicious and policy-violating requests.
-## Features after MVP gate
-AI evidence investigation, n8n approval workflow, ElevenLabs conversational explanations, configurable policies and extra analytics. Never use voice alone as payment authorisation.
-## Success
-Working integrated demo, understandable evidence, measured simulated outcomes and honest limitations. No claims of actual money saved or novel technology without evidence.
+# Close route — project brief
+Official slides: Agents in the Middle takes the mess as it comes, does accounting work and asks a person when unsure. Close gets a client's quarter ready for Fiona to sign off. Keane & Keith is a fictional accounting practice run by Fiona and Tom. Five clients: coffee roaster, builder, landlord, online shop, freelancer. One client done well is plenty. Raw bank files, receipts, invoices, WhatsApp chats, worked example and starter supplied. Level 1 you can trust beats Level 3 you cannot.
+Judging: 30% raw files end-to-end without hand edits; 30% every number traces back and asks instead of guessing; 20% clear user, monthly moment and buyer; 20% something new that lives where people already work.
+## Proposed MVP
+Evidence-first quarterly close: import originals, normalize with source locators, agent proposes classifications/matches, deterministic engine reconciles/calculates, independent verifier checks evidence, ask specific questions on uncertainty, reprocess human answers, produce reviewable close. No payment execution. Buyer: accounting practice; user: Fiona. Demonstrate actual metrics rather than invented savings.
+Detailed levels and pack not yet inspected: select one client and confirm precise required output immediately. Optional n8n and ElevenLabs after MVP gate.
