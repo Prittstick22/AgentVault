@@ -1,9 +1,6 @@
-# Team ownership
-| Owner | Branch | Scope |
-|---|---|---|
-| Kimia | feat/frontend | React dashboard, transaction states, approval UI |
-| Sanya | feat/backend | FastAPI routes, models, persistence, audit and state transitions |
-| Will | feat/finance | Deterministic finance policies, Decimal arithmetic, risk checks and unit tests |
-| Dev | feat/integrations | Technical lead, AI agent, n8n, ElevenLabs, integration and deployment |
-## Coordination
-Sanya owns shared backend schemas; Kimia and Will review contracts. Dev resolves integration blockers. Post handovers on the shared GitHub issue board; no secrets or supplied data in public GitHub. No application implementation before authorised start.
+# Ownership
+Kimia feat/frontend #1: close dashboard, evidence viewer, questions/answers, readiness.
+Sanya feat/backend #2: raw ingestion, API v1, SQLite results/provenance, reprocessing.
+Will feat/finance #3: reconciliation, Decimal calculations, verification, tests.
+Dev feat/integrations #4: accounting agent, clarification, integration; #5 sponsor features after gate.
+Everyone #6: integrated validation. Sanya owns API; Will and Dev agree engine contract with Sanya; Kimia consumes API. Coordinate via #7. No payment execution.
