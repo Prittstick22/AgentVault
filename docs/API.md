@@ -1,16 +1,13 @@
-# Proposed API contract — v0 (not implemented)
-Confirm against official brief before coding. Sanya owns schema; changes require agreement from affected owners and announcement on board. Browser uses /api prefix; backend routes below omit prefix. JSON, UTF-8, UTC ISO 8601 timestamps. Monetary amounts are decimal strings and currency ISO 4217; never float. IDs are opaque strings.
-## Existing
-GET /health -> 200 {"status":"ok"}.
-## Proposed MVP
-POST /transactions — input {"invoice_id":"inv-1","supplier_id":"sup-1","amount":"2500.00","currency":"GBP","recipient_ref":"verified-ref","agent_id":"agent-1"}; response 201 transaction object (below). Idempotency-Key header required for creation/execution.
-GET /transactions — 200 {"items":[transaction objects]}.
-GET /transactions/{id} — 200 transaction object.
-POST /transactions/{id}/review — authenticated reviewer submits {"decision":"approve" or "reject","reason":"..."}. Returns updated transaction; only escalated items eligible. Hard blocks cannot be overridden.
-POST /transactions/{id}/execute — server-controlled simulation; only approved transactions eligible, execute once; return updated transaction.
-GET /transactions/{id}/audit — 200 {"items":[{"event_id":"evt-1","type":"evaluated","timestamp":"2026-12-05T11:00:00Z","actor":"policy-engine","reason":"..."}]}.
-Transaction object: {"id":"tx-1","invoice_id":"inv-1","supplier_id":"sup-1","amount":"2500.00","currency":"GBP","status":"approved","reasons":["within limit"],"created_at":"2026-12-05T11:00:00Z"}.
-Status values: pending, approved, escalated, blocked, rejected, executed. Only server sets status; default deny. No direct agent access to execution credentials. Trusted supplier/policy lookup must be independent of agent input.
-Errors: 400 invalid request, 401 unauthenticated, 403 forbidden, 404 missing, 409 state/idempotency conflict, 422 schema validation. Use FastAPI detail response.
-## Optional features
-Define n8n and ElevenLabs tool contracts only after MVP gate. Review requests must not be equivalent to authenticated approval. Redact sensitive data.
+# Close API v1 — proposal, supersedes payment API
+Sanya owns HTTP contract; confirm against actual pack before implementation. Browser /api prefix; backend routes below omit prefix. Decimal strings, ISO currency, UTC times, opaque IDs. Only /health implemented at baseline.
+GET /health -> {"status":"ok"}.
+POST /runs input {"client_id":"client-id"} -> 201 {"run_id":"r1","status":"pending"}; resolve approved local original pack by ID, not arbitrary paths.
+GET /runs/{id} -> {"run_id":"r1","client_id":"client-id","status":"complete","readiness":"needs_review","metrics":[],"records":[],"questions":[],"errors":[]}.
+GET /runs/{id}/evidence/{evidence_id} -> evidence.
+POST /runs/{id}/questions/{question_id}/answer input {"answer":"human response"} -> {"run_id":"r1","status":"pending"}; persist answer and reprocess affected results.
+POST /runs/{id}/sign-off input {"reviewer":"Fiona","note":"..."}; demo review only, reject if blocking questions or incomplete required outputs.
+Evidence {"id":"e1","source_file":"bank.csv","locator":"row 12","excerpt":"source text"}. Human answers have question/answer provenance.
+Record {"id":"rec1","date":"2026-01-01","description":"example","amount":"12.34","currency":"GBP","category":null,"status":"uncertain","evidence_ids":["e1"],"reason":"classification unclear"}.
+Metric {"id":"m1","label":"example total","amount":"12.34","currency":"GBP","record_ids":["rec1"],"evidence_ids":["e1"],"calculation":"sum of included records","status":"provisional"}.
+Question {"id":"q1","record_ids":["rec1"],"text":"What was this payment for?","evidence_ids":["e1"],"status":"open","answer":null,"blocking":true}.
+Run status pending/running/complete/failed. Readiness needs_review/ready/signed_off. Unknown values null, never guessed or zero-filled. All figures trace to original sources or documented calculations. Persist revisions and errors; no double counting. Exact outputs subject to official route. Optional n8n/ElevenLabs use same controlled question/answer API after MVP; voice not sign-off.
